@@ -16,7 +16,7 @@ set -e
 MYSQL_BIN="mysql"
 if ! command -v mysql &>/dev/null; then
   for candidate in \
-    /opt/homebrew/opt/mysql-client/bin/mysql \
+    /usr/local/opt/mysql-client/bin/mysql \
     /usr/local/opt/mysql-client/bin/mysql \
     /opt/homebrew/bin/mysql \
     /usr/local/bin/mysql; do
@@ -29,7 +29,7 @@ fi
 
 if ! command -v "$MYSQL_BIN" &>/dev/null && [ ! -x "$MYSQL_BIN" ]; then
   echo "Error: mysql client not found. Install with: brew install mysql-client"
-  echo "Then add it to PATH: export PATH=\"/opt/homebrew/opt/mysql-client/bin:\$PATH\""
+  echo "Then add it to PATH: export PATH=\"/usr/local/opt/mysql-client/bin:\$PATH\""
   exit 1
 fi
 

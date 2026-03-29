@@ -18,10 +18,10 @@ If you get `command not found: mysql`, the client is installed via Homebrew but 
 
 ```bash
 # Option 1 — add to PATH permanently (add to ~/.zshrc or ~/.bashrc)
-export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
+export PATH="/usr/local/opt/mysql-client/bin:$PATH"
 
 # Option 2 — use full path inline
-/opt/homebrew/opt/mysql-client/bin/mysql -u USER -p DATABASE < db/schema.sql
+/usr/local/opt/mysql-client/bin/mysql -u USER -p DATABASE < db/schema.sql
 ```
 
 The `setup.sh` script detects both locations automatically.
