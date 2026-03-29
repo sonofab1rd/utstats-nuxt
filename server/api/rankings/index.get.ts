@@ -22,15 +22,15 @@ export default defineEventHandler(async (event) => {
   const pages = Math.ceil(total / perPage)
 
   const rankings = await query(`
-    SELECT pg.*, p.plr_name, p.plr_bot,
-           (@rank := @rank + 1) as rank
+    SELECT pg.*, p.plr_name, p.plr_bot
     FROM ${dbpre}playersgt pg
     JOIN ${dbpre}players p ON p.pnum = pg.gt_pnum
-    CROSS JOIN (SELECT @rank := ?) r
     WHERE pg.gt_tnum = ? AND p.plr_bot = 0 AND pg.gt_matches > 0
     ORDER BY pg.gt_score DESC
     LIMIT ? OFFSET ?
-  `, [offset, typeId, perPage, offset])
+  `, [typeId, perPage, offset])
 
-  return { gametypes, rankings, total, page, pages, typeId }
+  const rankingsWithRank = (rankings as any[]).map((r, i) => ({ ...r, rank: offset + i + 1 }))
+
+  return { gametypes, rankings: rankingsWithRank, total, page, pages, typeId }
 })
