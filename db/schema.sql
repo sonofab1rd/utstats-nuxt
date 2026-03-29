@@ -9,6 +9,11 @@
 --   sed 's/%dbpre%/myprefix_/g' schema.sql | mysql -u USER -p DATABASE
 --
 
+-- Disable strict mode for this session so that datetime columns with
+-- '0000-00-00 00:00:00' defaults are accepted (MySQL 5.7+ strict mode
+-- rejects zero dates by default).
+SET SESSION sql_mode = 'NO_ENGINE_SUBSTITUTION';
+
 -- ---------------------------------------------------------
 -- type.sql
 -- ---------------------------------------------------------
