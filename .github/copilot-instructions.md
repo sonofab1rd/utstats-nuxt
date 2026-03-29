@@ -40,6 +40,22 @@ Every page fetches data from its corresponding `server/api/` route using `useFet
 
 Server API routes import with a relative path: `import { query, queryOne, dbpre } from '../utils/db'` (not `~/server/utils/db`).
 
+## Database Setup
+
+Schema lives in `db/`. All table files use `%dbpre%` as the prefix placeholder.
+
+```bash
+# Fresh install (creates DB, user, imports all tables + seed data)
+DB_PASS=secret ./db/setup.sh
+
+# Or manually with a custom prefix
+sed 's/%dbpre%/ut_/g' db/schema.sql | mysql -u utstats -p utstatsdb
+```
+
+If connecting to an **existing** UTStatsDB, just point `.env` at it — the Nuxt app is read-only.
+
+`db/schema.sql` is the canonical combined file; individual `db/*.sql` files are the per-table sources.
+
 ## Environment Variables
 
 Copy `.env.example` to `.env` before running:
