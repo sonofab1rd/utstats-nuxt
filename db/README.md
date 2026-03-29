@@ -12,6 +12,20 @@ SQL schema for UTStatsDB, targeting MySQL/MariaDB.
 
 All files use `%dbpre%` as the table name prefix placeholder (default: `ut_`).
 
+## macOS: mysql not found in PATH
+
+If you get `command not found: mysql`, the client is installed via Homebrew but not linked. Either:
+
+```bash
+# Option 1 — add to PATH permanently (add to ~/.zshrc or ~/.bashrc)
+export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
+
+# Option 2 — use full path inline
+/opt/homebrew/opt/mysql-client/bin/mysql -u USER -p DATABASE < db/schema.sql
+```
+
+The `setup.sh` script detects both locations automatically.
+
 ## Quick Setup
 
 ### Option A — setup script (recommended)
