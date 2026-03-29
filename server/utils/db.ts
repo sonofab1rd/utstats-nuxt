@@ -12,7 +12,7 @@ export const dbpre = process.env.DB_PREFIX || 'ut_'
 
 export async function query<T = any>(sql: string, params?: any[]): Promise<T[]> {
   try {
-    const [rows] = await pool.execute(sql, params)
+    const [rows] = await pool.query(sql, params)
     return rows as T[]
   } catch (err) {
     console.error('DB query error:', err)
